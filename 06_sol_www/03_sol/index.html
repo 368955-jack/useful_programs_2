@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Rzut ukośny</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin: 20px;
+}
+
+canvas {
+    border: 1px solid black;
+    background: #f0f8ff;
+}
+
+.controls {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    margin: 8px;
+}
+</style>
+</head>
+<body>
+
+<h1>Symulacja rzutu ukośnego</h1>
+
+<div class="controls">
+
+<label>
+Prędkość początkowa:
+<input type="range" id="speed" min="10" max="100" value="50">
+<span id="speedVal">50</span> m/s
+</label>
+
+<label>
+Kąt:
+<input type="range" id="angle" min="10" max="80" value="45">
+<span id="angleVal">45</span>°
+</label>
+
+<label>
+Grawitacja:
+<input type="range" id="gravity" min="1" max="20" value="10">
+<span id="gravityVal">10</span> m/s²
+</label>
+
+<button onclick="startAnimation()">Start</button>
+<button onclick="stopAnimation()">Stop</button>
+<button onclick="resetAnimation()">Reset</button>
+
+</div>
+
+<canvas id="canvas" width="800" height="400"></canvas>
+
+<script>
+
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+let animationId = null;
+let t = 0;
+
+const speedSlider = document.getElementById("speed");
+const angleSlider = document.getElementById("angle");
+const gravitySlider = document.getElementById("gravity");
+
+const speedVal = document.getElementById("speedVal");
+const angleVal = document.getElementById("angleVal");
+const gravityVal = document.getElementById("gravityVal");
+
+speedSlider.oninput = () => speedVal.textContent = speedSlider.value;
+angleSlider.oninput = () => angleVal.textContent = angleSlider.value;
+gravitySlider.oninput = () => gravityVal.textContent = gravitySlider.value;
+
+function drawArrow(x1, y1, x2, y2, color) {
+    const headLength = 10;
+
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = 2;
+
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2, y2);
+    ctx.stroke();
+
+    const angle = Math.atan2(y2 - y1, x2 - x1);
+
+    ctx.beginPath();
+    ctx.moveTo(x2, y2);
+    ctx.lineTo(
+        x2 - headLength * Math.cos(angle - Math.PI / 6),
+        y2 - headLength * Math.sin(angle - Math.PI / 6)
+    );
+    ctx.lineTo(
+        x2 - headLength * Math.cos(angle + Math.PI / 6),
+        y2 - headLength * Math.sin(angle + Math.PI / 6)
+    );
+    ctx.closePath();
+    ctx.fill();
+}
+
+function draw() {
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    const v0 = Number(speedSlider.value);
+    const angle = Number(angleSlider.value) * Math.PI / 180;
+    const g = Number(gravitySlider.value);
+
+    const scale = 4;
+
+    const vx = v0 * Math.cos(angle);
+    const vy = v0 * Math.sin(angle) - g * t;
+
+    const x = 50 + vx * t * scale;
+    const y = canvas.height - (vy * t + 0.5 * g * t * t) * scale - 50;
+
+    ctx.beginPath();
+    ctx.arc(x, y, 8, 0, 2 * Math.PI);
+    ctx.fillStyle = "blue";
+    ctx.fill();
+
+    drawArrow(x, y, x + vx, y - vy, "green");
+
+    drawArrow(x, y, x, y + 50, "red");
+
+    ctx.fillStyle = "green";
+    ctx.fillText("v", x + vx + 5, y - vy);
+
+    ctx.fillStyle = "red";
+    ctx.fillText("a", x + 5, y + 60);
+
+    if (y > canvas.height - 50) {
+        stopAnimation();
+    }
+}
+
+function animate() {
+    draw();
+    t += 0.05;
+    animationId = requestAnimationFrame(animate);
+}
+
+function startAnimation() {
+    stopAnimation();
+    t = 0;
+    animate();
+}
+
+function stopAnimation() {
+    if (animationId) {
+        cancelAnimationFrame(animationId);
+    }
+}
+
+function resetAnimation() {
+    stopAnimation();
+    t = 0;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+}
+
+resetAnimation();
+
+</script>
+
+</body>
+</html>
