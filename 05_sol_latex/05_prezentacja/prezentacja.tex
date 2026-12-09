@@ -1,0 +1,174 @@
+\documentclass{beamer} 
+
+\usetheme{Madrid} 
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{amsmath}
+
+\title{Algorytmy i ich zastosowania} 
+\author{Timofei Liubchak} 
+\date{\today} 
+
+\begin{document} 
+
+% Slajd 1 
+\begin{frame} 
+\titlepage 
+\end{frame} 
+
+% Slajd 2 
+\begin{frame}
+\frametitle{Spis treści}
+\tableofcontents
+\end{frame} 
+
+\section{Wprowadzenie} 
+
+% Slajd 3
+\begin{frame}
+\frametitle{Czym jest algorytm?}
+
+\begin{block}{Definicja} 
+Algorytm to skończony ciąg instrukcji prowadzący do rozwiązania problemu. 
+\end{block} 
+
+\begin{itemize} 
+\item uporządkowany 
+\item jednoznaczny 
+\item skończony 
+\end{itemize}
+
+\end{frame}
+
+% Slajd 4 
+\begin{frame}
+\frametitle{Przykłady algorytmów}
+
+\begin{enumerate} 
+\item Sortowanie danych
+\item Wyszukiwanie elementu
+\item Znajdowanie najkrótszej ścieżki 
+\item Kompresja danych 
+\end{enumerate}
+
+\end{frame} 
+
+\section{Złożoność}
+
+% Slajd 5 
+\begin{frame} 
+\frametitle{Złożoność obliczeniowa}
+
+\begin{alertblock}{Ważne}
+Wydajność algorytmu ma kluczowe znaczenie dla dużych zbiorów danych. 
+\end{alertblock}
+
+Najczęściej spotykane klasy: 
+
+\[
+O(1),\ O(\log n),\ O(n),\ O(n^2) 
+\] 
+
+\end{frame} 
+
+% Slajd 6 
+\begin{frame} 
+\frametitle{Przykład wzoru} 
+
+Liczba porównań w sortowaniu bąbelkowym: 
+
+\[ 
+\frac{n(n-1)}{2} 
+\] 
+
+Dla:
+
+\[
+n = 100 
+\] 
+
+otrzymujemy: 
+
+\[
+4950 
+\] 
+
+porównań.
+
+\end{frame}
+
+\section{Grafiki} 
+
+% Slajd 7
+\begin{frame}
+\frametitle{Schemat działania}
+
+\begin{center}
+\includegraphics[width=0.6\textwidth]{algorytm.png}
+\end{center} 
+
+\end{frame}
+
+\section{Porównanie} 
+
+% Slajd 8 
+\begin{frame} 
+\frametitle{Porównanie algorytmów} 
+\begin{columns}
+
+\column{0.48\textwidth} 
+
+\begin{block}{Sortowanie bąbelkowe}
+\begin{itemize} 
+\item proste 
+\item wolne
+\item $O(n^2)$ 
+\end{itemize} 
+\end{block} 
+
+\column{0.48\textwidth}
+
+\begin{exampleblock}{QuickSort} 
+\begin{itemize}
+\item szybkie 
+\item często używane 
+\item $O(n\log n)$ 
+\end{itemize} 
+\end{exampleblock}
+
+\end{columns} 
+
+\end{frame} 
+
+\section{Zastosowania}
+
+% Slajd 9 
+\begin{frame} 
+\frametitle{Gdzie używa się algorytmów?} 
+
+\begin{itemize} 
+\item sztuczna inteligencja
+\item wyszukiwarki internetowe
+\item gry komputerowe 
+\item kryptografia 
+\item analiza danych 
+\end{itemize} 
+
+\end{frame} 
+
+% Slajd 10 
+\begin{frame} 
+\frametitle{Podsumowanie}
+\begin{block}{Wniosek} 
+Algorytmy są podstawą współczesnej informatyki i występują niemal w każdym programie komputerowym. 
+\end{block} 
+
+\begin{center}
+Dziękuję za uwagę! 
+\end{center}
+
+\end{frame} 
+
+\end{document}
