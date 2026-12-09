@@ -1,0 +1,158 @@
+\documentclass[a4paper,12pt]{article} 
+
+\usepackage[T1]{fontenc} 
+\usepackage[utf8]{inputenc} 
+\usepackage[polish]{babel} 
+\usepackage{amsmath} 
+\usepackage{graphicx} 
+\usepackage{hyperref} 
+\usepackage{listings} 
+\usepackage{xcolor} 
+\usepackage[normalem]{ulem}
+\usepackage{pifont}
+\usepackage{amssymb}
+
+\title{Przykład składni \LaTeX} 
+\author{Timofei Liubchak} 
+\date{\today} 
+
+\begin{document} 
+
+\maketitle 
+
+\section{Nagłówki} 
+
+To jest przykładowy dokument pokazujący możliwości \LaTeX. 
+
+\subsection{Podsekcja} Przykładowy tekst w podsekcji. 
+
+\subsection{Druga podsekcja} Krótki tekst w drugiej podsekcji.
+
+Przykład przekreślonego tekstu: \sout{To jest przekreślony tekst.}
+
+\section{Formatowanie tekstu} 
+
+\textbf{Tekst pogrubiony} 
+
+\textit{Tekst pochylony} 
+
+\textbf{\textit{Tekst pogrubiony i pochylony}} 
+
+\section{Listy punktowane} 
+
+\begin{itemize} 
+    \item Markdown 
+    \item Google Colab 
+    \item GitHub 
+\end{itemize} 
+
+Lista zagnieżdżona: 
+
+\begin{itemize} 
+    \item GitHub 
+    \begin{itemize} 
+        \item repozytorium 
+        \item Issues 
+        \item historia zmian 
+    \end{itemize} 
+    
+    \item Colab 
+    \begin{itemize} 
+        \item tekst 
+        \item kod 
+        \item wyniki 
+    \end{itemize} 
+\end{itemize} 
+
+\section{Lista numerowana} 
+
+\begin{enumerate} 
+    \item przygotuj dane 
+    \item wykonaj obliczenia 
+    \item zapisz wynik 
+    \item opisz wynik 
+\end{enumerate} 
+
+\begin{itemize}
+\item[\ding{51}] Zadanie wykonane
+\item[\ding{55}] Zadanie niewykonane
+\end{itemize}
+
+\section{Checklista} 
+
+\begin{itemize} 
+    \item[$\checkmark$] utworzono notebook 
+    \item[$\checkmark$] wykonano obliczenia 
+    \item[$\square$] sprawdzono wynik 
+\end{itemize} 
+
+\section{Linki} 
+
+Notebook został przygotowany w
+
+\href{https://colab.research.google.com/}{Google Colab}.
+
+\section{Tabela} 
+
+\begin{center} 
+\begin{tabular}{|c|c|c|} 
+\hline Narzędzie & Typ pliku & Zastosowanie \\
+\hline 
+Markdown & .md & dokumentacja \\ 
+Colab & .ipynb & obliczenia \\ 
+GitHub & repozytorium & historia projektu \\ 
+\hline 
+\end{tabular}
+\end{center} 
+
+\section{Kod} 
+
+\begin{lstlisting}[language=Python] 
+x = 5 
+y = x**2 
+print(y) 
+\end{lstlisting} 
+
+\section{Cytat} 
+
+\begin{quote} 
+Wynik należy zawsze sprawdzić przed jego wykorzystaniem. 
+\end{quote} 
+
+\section{Matematyka} 
+
+Wzór Einsteina: $E = mc^2$.
+
+
+Suma kwadratów: $\sum_{k=1}^{n} k^2 = \frac{n(n+1)(2n+1)}{6}$.
+
+
+
+Macierz: $A= \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}$.
+
+
+
+Twierdzenie Pitagorasa: $a^2+b^2=c^2$.
+
+
+
+Pole koła: $P=\pi r^2$.
+
+
+\section{Obraz} 
+
+Przykład wstawienia obrazu: 
+
+\begin{figure}[h] 
+\centering 
+\includegraphics[width=0.4\textwidth]{wykres.png} 
+\caption{Przykładowy obraz} 
+\end{figure} 
+
+\section*{Źródła}
+
+\begin{itemize}
+\item https://www.latex-project.org/
+\end{itemize}
+
+\end{document}
