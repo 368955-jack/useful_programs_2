@@ -113,7 +113,7 @@ function draw() {
     const angle = Number(angleSlider.value) * Math.PI / 180;
     const g = Number(gravitySlider.value);
 
-    const scale = 4;
+    const scale = 2;
 
     const vx = v0 * Math.cos(angle);
     const vy = v0 * Math.sin(angle) - g * t;
@@ -138,6 +138,7 @@ function draw() {
 
     if (y > canvas.height - 50) {
         stopAnimation();
+        return;
     }
 }
 
